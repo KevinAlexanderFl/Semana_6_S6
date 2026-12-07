@@ -1,0 +1,19 @@
+<main class="container py-5">
+  <section class="card shadow-sm p-4">
+    <h1 class="h3 mb-3">Iniciar sesión</h1>
+    <form [formGroup]="formulario" (ngSubmit)="ingresar()">
+      <div class="mb-3">
+        <label for="usuario" class="form-label">Usuario</label>
+        <input id="usuario" class="form-control" formControlName="usuario" autocomplete="username" required>
+      </div>
+      <div class="mb-3">
+        <label for="clave" class="form-label">Contraseña</label>
+        <input id="clave" type="password" class="form-control" formControlName="clave" autocomplete="current-password" required>
+      </div>
+      <p class="text-danger" role="alert" aria-live="polite">{{ mensaje }}</p>
+      <button type="submit" class="btn btn-primary w-100" [disabled]="formulario.invalid || enviando">
+        {{ enviando ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+    </form>
+  </section>
+</main>

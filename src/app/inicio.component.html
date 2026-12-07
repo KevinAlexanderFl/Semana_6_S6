@@ -1,0 +1,8 @@
+<main class="container py-5">
+  <section class="card shadow-sm p-4">
+    <h1 class="h3">Bienvenido, {{ auth.nombre() }}</h1>
+    <p>Tu sesión fue validada desde el servidor.</p>
+    <p role="alert" class="text-danger">{{ mensaje }}</p>
+    <button class="btn btn-outline-danger" (click)="salir()" [disabled]="saliendo">Cerrar sesión</button>
+  </section>
+</main>
